@@ -29,7 +29,7 @@ public:
 	
 	
 	UFUNCTION(Client,Reliable)
-	void ShowDamageText(float DamageAmount, ACharacter* TargetCharacter);
+	void ShowDamageText(float DamageAmount, ACharacter* TargetCharacter, bool bBlockedHit, bool bCriticalHit);
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;

@@ -41,4 +41,16 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Character Class Info")
 	static UCharacterClassInfo* GetCharacterClassInfo(const UObject* WorldContextObject);
+	
+	UFUNCTION(BlueprintPure, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static bool IsBlockedHit(const FGameplayEffectContextHandle& Handle);
+
+	UFUNCTION(BlueprintPure, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static bool IsCriticalHit(const FGameplayEffectContextHandle& Handle);
+	
+	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static void SetIsBlockedHit(UPARAM(ref) FGameplayEffectContextHandle& Handle, bool bInIsBlocked);
+	
+	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static void SetIsCriticalHit(UPARAM(ref) FGameplayEffectContextHandle& Handle, bool bInIsCriticalHit);
 };

@@ -32,7 +32,7 @@ void AFrozenPlayerController::PlayerTick(float DeltaTime)
 	
 }
 
-void AFrozenPlayerController::ShowDamageText_Implementation(float DamageAmount,ACharacter* TargetCharacter)
+void AFrozenPlayerController::ShowDamageText_Implementation(float DamageAmount,ACharacter* TargetCharacter, bool bBlockedHit, bool bCriticalHit)
 {
 	if (!IsValid(TargetCharacter) || !DamageTextComponentClass) return;
 	
@@ -41,7 +41,7 @@ void AFrozenPlayerController::ShowDamageText_Implementation(float DamageAmount,A
 	DamageText->RegisterComponent();
 	DamageText->AttachToComponent(TargetCharacter->GetRootComponent(),FAttachmentTransformRules::KeepRelativeTransform);
 	DamageText->DetachFromComponent(FDetachmentTransformRules::KeepWorldTransform);
-	DamageText->SetDamageEvent(DamageAmount);
+	DamageText->SetDamageEvent(DamageAmount,bBlockedHit,bCriticalHit);
 	
 }
 

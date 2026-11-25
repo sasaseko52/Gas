@@ -7,6 +7,7 @@
 #include"AbilitySystemComponent.h"
 #include "FrozenGameplayTags.h"
 #include "GameplayEffectExtension.h"
+#include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "GameFramework/Character.h"
 #include "Interaction/CombatInterface.h"
 #include "Kismet/GameplayStatics.h"
@@ -141,18 +142,20 @@ void UFrozenAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffect
 				TagContainer.AddTag(FFrozenGameplayTags::Get().Effects_HitReact);
 				EffectProps.TargetAbilitySystemComponent->TryActivateAbilitiesByTag(TagContainer);
 			}
-			
-			ShowFloatingText(EffectProps, CachedIncomingDamage);
+			bool bBlockedHit = UFrozenAbilitySystemLibrary::IsBlockedHit(EffectProps.EffectContextHandle);
+			bool bCriticalHit = UFrozenAbilitySystemLibrary::IsCriticalHit(EffectProps.EffectContextHandle);
+			ShowFloatingText(EffectProps, CachedIncomingDamage,bBlockedHit,bCriticalHit);
 		}
 	}
 }
-void UFrozenAttributeSet::ShowFloatingText(const FEffectProperties& EffectProps, const float CachedIncomingDamage)
+void UFrozenAttributeSet::ShowFloatingText(const FEffectProperties& EffectProps, const float CachedIncomingDamage, bool bBlockedHit, bool bCriticalHit)
 {
 	if (EffectProps.SourceCharacter != EffectProps.TargetCharacter)
 	{
 		if (AFrozenPlayerController* FrozenPlayerController=	Cast<AFrozenPlayerController>(UGameplayStatics::GetPlayerController(EffectProps.SourceController,0)))
 		{
-			FrozenPlayerController->ShowDamageText(CachedIncomingDamage, EffectProps.TargetCharacter);
+			FrozenPlayerController->ShowDamageText(CachedIncomingDamage, EffectProps.TargetCharacter,bBlockedHit,bCriticalHit);
+			
 		}
 	}
 }

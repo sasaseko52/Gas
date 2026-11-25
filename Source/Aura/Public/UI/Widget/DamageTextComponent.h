@@ -22,5 +22,5 @@ class AURA_API UDamageTextComponent : public UWidgetComponent
 public:
 	
 	UFUNCTION(BlueprintImplementableEvent,BlueprintCallable)
-	void SetDamageEvent(float Damage);
+	void SetDamageEvent(float Damage,bool bBlocked,bool bCriticalHit);
 };

@@ -2,6 +2,8 @@
 
 
 #include "AbilitySystem/FrozenAbilitySystemLibrary.h"
+
+#include "FrozenAbilityTypes.h"
 #include "AbilitySystem/FrozenAttributeSet.h"
 #include "Game/FrozenGameMode.h"
 #include "Kismet/GameplayStatics.h"
@@ -118,4 +120,39 @@ UCharacterClassInfo* UFrozenAbilitySystemLibrary::GetCharacterClassInfo(const UO
 	
 	return FrozenGameMode->CharacterInfoClass;
 	
+}
+
+bool UFrozenAbilitySystemLibrary::IsBlockedHit(const FGameplayEffectContextHandle& Handle)
+{
+	
+	if (const FFrozenGameplayEffectContext* FrozenContext = static_cast<const FFrozenGameplayEffectContext*>(Handle.Get()))
+	{
+		return	FrozenContext->IsBlockedHit();
+	}
+	return false;
+}
+
+bool UFrozenAbilitySystemLibrary::IsCriticalHit(const FGameplayEffectContextHandle& Handle)
+{
+	if (const FFrozenGameplayEffectContext* FrozenContext = static_cast<const FFrozenGameplayEffectContext*>(Handle.Get()))
+	{
+		return	FrozenContext->IsCriticalHit();
+	}
+	return false;
+}
+
+void UFrozenAbilitySystemLibrary::SetIsBlockedHit( FGameplayEffectContextHandle& Handle, bool bInIsBlocked)
+{
+	if ( FFrozenGameplayEffectContext* FrozenContext = static_cast< FFrozenGameplayEffectContext*>(Handle.Get()))
+	{
+		FrozenContext->SetIsBlockedHit(bInIsBlocked);
+	}
+}
+
+void UFrozenAbilitySystemLibrary::SetIsCriticalHit(FGameplayEffectContextHandle& Handle, bool bInIsCriticalHit)
+{
+	if ( FFrozenGameplayEffectContext* FrozenContext = static_cast< FFrozenGameplayEffectContext*>(Handle.Get()))
+	{
+		FrozenContext->SetIsCriticalHit(bInIsCriticalHit);
+	}
 }

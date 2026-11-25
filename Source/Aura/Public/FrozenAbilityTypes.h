@@ -29,7 +29,7 @@ public:
 	
 	virtual bool NetSerialize(FArchive& Ar, class UPackageMap* Map, bool& bOutSuccess) override;
 	
-	bool IsCriticalHit()const  {return bIsBlockedHit;}
+	bool IsCriticalHit()const  {return bIsCriticalHit;}
 	bool IsBlockedHit()const  {return bIsBlockedHit;}
 	
 	void SetIsCriticalHit(bool bInCriticalHit) {bIsCriticalHit = bInCriticalHit;}

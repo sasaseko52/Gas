@@ -1,6 +1,7 @@
 // Copyright Mostafa Ibrahem
 #include "AbilitySystem/ExecCalc/ExecCalc_Damage.h"
 #include "AbilitySystemComponent.h"
+#include "FrozenAbilityTypes.h"
 #include "FrozenGameplayTags.h"
 #include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "AbilitySystem/FrozenAttributeSet.h"
@@ -76,8 +77,12 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	
 	const bool bBlocked = FMath::RandRange(1,100) < TargetBlockChance;
 	
+	FGameplayEffectContextHandle EffectContextHandle = Spec.GetContext();
+	UFrozenAbilitySystemLibrary::SetIsBlockedHit(EffectContextHandle,bBlocked);
+	
 	if (bBlocked)
 	{
+		
 		Damage = Damage/2.f;
 	}
 	
@@ -121,6 +126,7 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	
 	bool bCriticalHit = FMath::RandRange(1,10) < EffectiveCriticalHitResistance;
 	
+	UFrozenAbilitySystemLibrary::SetIsCriticalHit(EffectContextHandle,bCriticalHit);
 	if (bCriticalHit)
 	{
 		Damage = (Damage * 2.f ) + SourceCriticalHitDamage;

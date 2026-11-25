@@ -174,5 +174,5 @@ public:
 private:
 	
 	void SetEffectProperties(FEffectProperties& EffectProperties,const FGameplayEffectModCallbackData& Data);
-	void ShowFloatingText(const FEffectProperties& EffectProps, float CachedIncomingDamage);
+	void ShowFloatingText(const FEffectProperties& EffectProps, float CachedIncomingDamage, bool bBlockedHit, bool bCriticalHit);
 };
