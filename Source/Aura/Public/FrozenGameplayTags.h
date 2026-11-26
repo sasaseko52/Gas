@@ -53,9 +53,36 @@ public:
 	
 	FGameplayTag Damage;
 	
+	//Damage Types
+		//Mage
+	FGameplayTag Damage_Fire;
+	FGameplayTag Damage_Death;
+	FGameplayTag Damage_Electric;
+	FGameplayTag Attributes_Resistance_Electric;
+		//Druid
+	FGameplayTag Damage_Poison;
+	FGameplayTag Damage_Ice;
+	FGameplayTag Damage_Terra;
+		//Archer
+	FGameplayTag Damage_Holy;
+		//Knight
+	FGameplayTag Damage_Physical;
+	
+		//Resistance
+	FGameplayTag Attributes_Resistance_Fire;
+	FGameplayTag Attributes_Resistance_Death;
+	FGameplayTag Attributes_Resistance_Poison;
+	FGameplayTag Attributes_Resistance_Ice;
+	FGameplayTag Attributes_Resistance_Terra;
+	FGameplayTag Attributes_Resistance_Holy;
+	FGameplayTag Attributes_Resistance_Physical;
+	
+		//All Types
+	TMap<FGameplayTag,FGameplayTag> DamageToResistance;
+		
 	//Effects
 	FGameplayTag Effects_HitReact;
-	
+		
 	//Quests
 	FGameplayTag QuestCollection_Goblin;
 	FGameplayTag QuestCollection_Skeleton;

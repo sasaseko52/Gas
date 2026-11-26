@@ -3,14 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "AbilitySystem/Abilities/BaseGameplayAbility.h"
+#include "AbilitySystem/Abilities/BaseDamageGameplayAbility.h"
 #include "ProjectileSpellGameplayAbility.generated.h"
 
 class UGameplayEffect;
 class AFrozenProjectile;
 
 UCLASS()
-class AURA_API UProjectileSpellGameplayAbility : public UBaseGameplayAbility
+class AURA_API UProjectileSpellGameplayAbility : public UBaseDamageGameplayAbility
 {
 	GENERATED_BODY()
 	
@@ -25,7 +25,6 @@ protected:
 	UFUNCTION(BlueprintCallable, Category= "Projectile")
 	void SpawnProjectile(const FVector& Location);
 	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Projectile")
-	TSubclassOf<UGameplayEffect> DamageEffect;
+	
 	
 };

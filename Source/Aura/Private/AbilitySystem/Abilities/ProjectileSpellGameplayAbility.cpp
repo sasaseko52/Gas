@@ -54,9 +54,13 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 		
 		
 		FFrozenGameplayTags  GameplayTags = FFrozenGameplayTags::Get();
-		float ScaledDamage = 	Damage.GetValueAtLevel(GetAbilityLevel());
 		
-		UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(DamageSpecHandle,GameplayTags.Damage,ScaledDamage);
+		for (auto& Pair : DamageTypes)
+		{
+			float ScaledDamage = Pair.Value.GetValueAtLevel(GetAbilityLevel());
+			UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(DamageSpecHandle,Pair.Key,ScaledDamage);
+		}
+		
 		Projectile->DamageEffectSpecHandle = DamageSpecHandle;
 		
 		Projectile->FinishSpawning(SpawnTransform);

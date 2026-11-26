@@ -134,7 +134,7 @@ void UFrozenAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffect
 				{
 					CombatInterface->Die();
 				}
-				
+				  
 			}
 			else
 			{
@@ -144,6 +144,7 @@ void UFrozenAttributeSet::PostGameplayEffectExecute(const struct FGameplayEffect
 			}
 			bool bBlockedHit = UFrozenAbilitySystemLibrary::IsBlockedHit(EffectProps.EffectContextHandle);
 			bool bCriticalHit = UFrozenAbilitySystemLibrary::IsCriticalHit(EffectProps.EffectContextHandle);
+			
 			ShowFloatingText(EffectProps, CachedIncomingDamage,bBlockedHit,bCriticalHit);
 		}
 	}

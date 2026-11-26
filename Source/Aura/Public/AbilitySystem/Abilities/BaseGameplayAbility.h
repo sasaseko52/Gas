@@ -19,8 +19,10 @@ public:
 	FGameplayTag StartupInputTag;
 	
 	
-protected:
+
 	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Damage")
-	FScalableFloat Damage;
+	
+	
+	
+	
 };

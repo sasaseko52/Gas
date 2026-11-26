@@ -67,9 +67,13 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	EvaluateParameters.TargetTags = Spec.CapturedTargetTags.GetAggregatedTags();
 	
 	
-	float Damage = Spec.GetSetByCallerMagnitude(FFrozenGameplayTags::Get().Damage);
+	float Damage = 0.f;
 	
-	
+	for (const TTuple<FGameplayTag, FGameplayTag>& DamageTypeTag : FFrozenGameplayTags::Get().DamageToResistance)
+	{
+		float DamageTypeValue = Spec.GetSetByCallerMagnitude(DamageTypeTag.Key);
+		Damage+= DamageTypeValue;
+	}	
 			/// *** { . . . BLOCK CHANCE . . .}  ***
 	float TargetBlockChance = 0.f;
 	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(GetFrozenDamageStatics().BlockChanceDef,EvaluateParameters,TargetBlockChance);
@@ -136,6 +140,8 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	FGameplayModifierEvaluatedData ModifierData(UFrozenAttributeSet::GetIncomingDamageAttribute(),EGameplayModOp::Additive,Damage);
 	
 	OutExecutionOutput.AddOutputModifier(ModifierData);
+	
+	
 	
 	
 	
