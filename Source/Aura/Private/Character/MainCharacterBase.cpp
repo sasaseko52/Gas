@@ -102,7 +102,11 @@ void AMainCharacterBase::ApplyEffectToSelf(TSubclassOf<UGameplayEffect> Gameplay
 
 void AMainCharacterBase::InitializeDefaultAttributes()
 {
-	UFrozenAbilitySystemLibrary::InitializeDefaultAttributes(AbilitySystemComponent,this,CharacterClass,GetPlayerLevel());
+	if (HasAuthority())
+	{
+		UFrozenAbilitySystemLibrary::InitializeDefaultAttributes(AbilitySystemComponent,this,CharacterClass,GetPlayerLevel());
+	}
+	
 }
 
 void AMainCharacterBase::AddCharacterAbilities()

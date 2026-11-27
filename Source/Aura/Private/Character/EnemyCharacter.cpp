@@ -43,9 +43,13 @@ void AEnemyCharacter::BeginPlay()
 	GetCharacterMovement()->MaxWalkSpeed = BaseSpeed;
 	
 	InitAbilityActorInfo();
-	InitializeDefaultAttributes();
 	
-	UFrozenAbilitySystemLibrary::GiveStartupAbilities(this,AbilitySystemComponent);
+	InitializeDefaultAttributes();
+	if (HasAuthority())
+	{
+		UFrozenAbilitySystemLibrary::GiveStartupAbilities(this,AbilitySystemComponent);
+	}
+	
 	
 	if (UFrozenUserWidget* FrozenUserWidget = Cast<UFrozenUserWidget>(HealthBar->GetUserWidgetObject()))
 	{
@@ -73,8 +77,11 @@ void AEnemyCharacter::InitAbilityActorInfo()
 {
 	AbilitySystemComponent->InitAbilityActorInfo(this,this);
 	Cast<UFrozenAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
+	if (HasAuthority())
+	{
+		InitializeDefaultAttributes();
+	}
 	
-	InitializeDefaultAttributes();
 }
 
 

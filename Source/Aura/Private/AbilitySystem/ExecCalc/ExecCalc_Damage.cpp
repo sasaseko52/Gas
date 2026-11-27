@@ -17,6 +17,19 @@ struct FrozenDamageStatics
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitChance);
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitDamage);
 	DECLARE_ATTRIBUTE_CAPTUREDEF(CriticalHitResistance);
+	
+	DECLARE_ATTRIBUTE_CAPTUREDEF(FireResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(IceResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(DeathResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(TerraResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(PoisonResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(PhysicalResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(ElectricResistance);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(HolyResistance);
+	
+	//Mapping tags to relevant Capture defs
+	TMap<FGameplayTag,FGameplayEffectAttributeCaptureDefinition> TagsToCaptureDefs;
+	
 	FrozenDamageStatics()
 	{
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, Armor,Target,false);
@@ -25,6 +38,37 @@ struct FrozenDamageStatics
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, CriticalHitChance,Source,false);
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, CriticalHitDamage,Source,false);
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, CriticalHitResistance,Target,false);
+		
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, FireResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, IceResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, DeathResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, TerraResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, PoisonResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, PhysicalResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, ElectricResistance,Target,false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UFrozenAttributeSet, HolyResistance,Target,false);
+		
+		const FFrozenGameplayTags& GameplayTags = FFrozenGameplayTags::Get();
+		
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_Armor,ArmorDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_ArmorPenetration,ArmorPenetrationDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_BlockChance,BlockChanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_CriticalHitChance,CriticalHitChanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_CriticalHitDamage,CriticalHitDamageDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Secondary_CriticalHitResistance,CriticalHitResistanceDef);
+		
+		
+		
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Fire,FireResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Ice,IceResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Poison,PoisonResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Death,DeathResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Terra,TerraResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Physical,PhysicalResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Electric,ElectricResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Fire,FireResistanceDef);
+		TagsToCaptureDefs.Add(GameplayTags.Attributes_Resistance_Holy,HolyResistanceDef);
+		
 	}
 	
 
@@ -45,6 +89,15 @@ UExecCalc_Damage::UExecCalc_Damage()
 	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().CriticalHitChanceDef);
 	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().CriticalHitDamageDef);
 	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().CriticalHitResistanceDef);
+	
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().FireResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().IceResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().DeathResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().PoisonResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().TerraResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().PhysicalResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().ElectricResistanceDef);
+	RelevantAttributesToCapture.Add(GetFrozenDamageStatics().HolyResistanceDef);
 }
 
 void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecutionParameters& ExecutionParams,
@@ -69,9 +122,27 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	
 	float Damage = 0.f;
 	
-	for (const TTuple<FGameplayTag, FGameplayTag>& DamageTypeTag : FFrozenGameplayTags::Get().DamageToResistance)
+	for (const TTuple<FGameplayTag, FGameplayTag>& Pair : FFrozenGameplayTags::Get().DamageToResistance)
 	{
-		float DamageTypeValue = Spec.GetSetByCallerMagnitude(DamageTypeTag.Key);
+		const FGameplayTag ResistanceTag = Pair.Value;
+		
+		checkf(FrozenDamageStatics().TagsToCaptureDefs.Contains(ResistanceTag),TEXT("Tags to Capture doesnt contains Tag %s"),*ResistanceTag.ToString());
+		
+		const FGameplayTag DamageType = Pair.Value;
+		
+		const FGameplayEffectAttributeCaptureDefinition CaptureDef =  FrozenDamageStatics().TagsToCaptureDefs[ResistanceTag];
+		
+		float DamageTypeValue = Spec.GetSetByCallerMagnitude(Pair.Key);
+		
+		float Resistance =0.f;
+		
+		ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(CaptureDef,EvaluateParameters,Resistance);
+		
+		Resistance = FMath::Max<float>(Resistance,0.f);
+		
+		
+		DamageTypeValue *=  (100 - Resistance)/100.f;
+		
 		Damage+= DamageTypeValue;
 	}	
 			/// *** { . . . BLOCK CHANCE . . .}  ***

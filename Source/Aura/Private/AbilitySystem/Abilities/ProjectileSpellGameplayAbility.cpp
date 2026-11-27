@@ -33,7 +33,7 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 		FTransform SpawnTransform;
 		SpawnTransform.SetLocation(SocketLocation);
 		FRotator Rotation = (Location - SocketLocation).Rotation();
-		//Rotation.Pitch = 0.0f;
+		UE_LOG(LogTemp, Warning,TEXT("SERVER Spawn Socket: %s | Target: %s"),*SocketLocation.ToString(),*Location.ToString());
 		SpawnTransform.SetRotation(Rotation.Quaternion());
 		
 		AFrozenProjectile* Projectile = GetWorld()->SpawnActorDeferred<AFrozenProjectile>(ProjectileClass,SpawnTransform,GetOwningActorFromActorInfo(),
@@ -65,11 +65,6 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 		
 		Projectile->FinishSpawning(SpawnTransform);
 	}
-	
-	
-	
-	
-	
 	
 	
 	

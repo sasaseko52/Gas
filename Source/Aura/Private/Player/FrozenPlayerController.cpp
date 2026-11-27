@@ -34,7 +34,7 @@ void AFrozenPlayerController::PlayerTick(float DeltaTime)
 
 void AFrozenPlayerController::ShowDamageText_Implementation(float DamageAmount,ACharacter* TargetCharacter, bool bBlockedHit, bool bCriticalHit)
 {
-	if (!IsValid(TargetCharacter) || !DamageTextComponentClass) return;
+	if (!IsValid(TargetCharacter) || !DamageTextComponentClass ) return;
 	
 	
 	UDamageTextComponent*  DamageText =NewObject<UDamageTextComponent>(TargetCharacter,DamageTextComponentClass);

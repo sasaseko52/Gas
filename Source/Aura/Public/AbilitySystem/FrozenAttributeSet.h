@@ -171,6 +171,55 @@ public:
 	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,MaxHealth);
 	UFUNCTION()
 	void OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHealth)const;
+	
+	//Resistances
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_FireResistance, Category="Resistance Attributes")
+	FGameplayAttributeData FireResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,FireResistance);
+	UFUNCTION()
+	void OnRep_FireResistance(const FGameplayAttributeData& OldFireResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_IceResistance, Category="Resistance Attributes")
+	FGameplayAttributeData IceResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,IceResistance);
+	UFUNCTION()
+	void OnRep_IceResistance(const FGameplayAttributeData& OldIceResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_DeathResistance, Category="Resistance Attributes")
+	FGameplayAttributeData DeathResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,DeathResistance);
+	UFUNCTION()
+	void OnRep_DeathResistance(const FGameplayAttributeData& OldDeathResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_TerraResistance, Category="Resistance Attributes")
+	FGameplayAttributeData TerraResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,TerraResistance);
+	UFUNCTION()
+	void OnRep_TerraResistance(const FGameplayAttributeData& OldTerraResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_HolyResistance, Category="Resistance Attributes")
+	FGameplayAttributeData HolyResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,HolyResistance);
+	UFUNCTION()
+	void OnRep_HolyResistance(const FGameplayAttributeData& OldHolyResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_PhysicalResistance, Category="Resistance Attributes")
+	FGameplayAttributeData PhysicalResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,PhysicalResistance);
+	UFUNCTION()
+	void OnRep_PhysicalResistance(const FGameplayAttributeData& OldPhysicalResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_PoisonResistance, Category="Resistance Attributes")
+	FGameplayAttributeData PoisonResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,PoisonResistance);
+	UFUNCTION()
+	void OnRep_PoisonResistance(const FGameplayAttributeData& OldPoisonResistance)const;
+	
+	UPROPERTY(BlueprintReadOnly,ReplicatedUsing = OnRep_ElectricResistance, Category="Resistance Attributes")
+	FGameplayAttributeData ElectricResistance;
+	ATTRIBUTE_ACCESSORS(UFrozenAttributeSet,ElectricResistance);
+	UFUNCTION()
+	void OnRep_ElectricResistance(const FGameplayAttributeData& OldElectricResistance)const;
 private:
 	
 	void SetEffectProperties(FEffectProperties& EffectProperties,const FGameplayEffectModCallbackData& Data);

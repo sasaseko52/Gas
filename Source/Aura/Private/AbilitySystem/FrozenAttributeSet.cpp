@@ -35,7 +35,14 @@ UFrozenAttributeSet::UFrozenAttributeSet()
 	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Secondary_MaxMana,GetMaxManaAttribute);
 	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Secondary_MaxHealth,GetMaxHealthAttribute);
 	
-	
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Fire,GetFireResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Ice,GetIceResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Poison,GetPoisonResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Death,GetDeathResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Terra,GetTerraResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Holy,GetHolyResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Physical,GetPhysicalResistanceAttribute);
+	GameplayTagsToAttributes.Add(GameplayTags.Attributes_Resistance_Electric,GetElectricResistanceAttribute);
 }
 
 void UFrozenAttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const
@@ -61,8 +68,14 @@ void UFrozenAttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimePrope
 	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,HealthRegeneration,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,ManaRegeneration,COND_None,REPNOTIFY_Always);
 	
-	
-	
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,FireResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,IceResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,DeathResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,TerraResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,HolyResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,PhysicalResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,PoisonResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UFrozenAttributeSet,ElectricResistance,COND_None,REPNOTIFY_Always);
 	
 }
 
@@ -153,7 +166,7 @@ void UFrozenAttributeSet::ShowFloatingText(const FEffectProperties& EffectProps,
 {
 	if (EffectProps.SourceCharacter != EffectProps.TargetCharacter)
 	{
-		if (AFrozenPlayerController* FrozenPlayerController=	Cast<AFrozenPlayerController>(UGameplayStatics::GetPlayerController(EffectProps.SourceController,0)))
+		if (AFrozenPlayerController* FrozenPlayerController=	Cast<AFrozenPlayerController>(EffectProps.SourceCharacter->Controller))
 		{
 			FrozenPlayerController->ShowDamageText(CachedIncomingDamage, EffectProps.TargetCharacter,bBlockedHit,bCriticalHit);
 			
@@ -173,6 +186,41 @@ void UFrozenAttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHe
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,MaxHealth, OldMaxHealth);
 }
 
+void UFrozenAttributeSet::OnRep_FireResistance(const FGameplayAttributeData& OldFireResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,FireResistance,OldFireResistance);
+}
+
+void UFrozenAttributeSet::OnRep_IceResistance(const FGameplayAttributeData& OldIceResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,IceResistance,OldIceResistance);
+}
+void UFrozenAttributeSet::OnRep_PoisonResistance(const FGameplayAttributeData& OldPoisonResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,PoisonResistance,OldPoisonResistance);
+}
+void UFrozenAttributeSet::OnRep_DeathResistance(const FGameplayAttributeData& OldDeathResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,DeathResistance,OldDeathResistance);
+}
+
+void UFrozenAttributeSet::OnRep_TerraResistance(const FGameplayAttributeData& OldTerraResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,TerraResistance,OldTerraResistance);
+}
+
+void UFrozenAttributeSet::OnRep_HolyResistance(const FGameplayAttributeData& OldHolyResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,HolyResistance,OldHolyResistance);
+}
+void UFrozenAttributeSet::OnRep_PhysicalResistance(const FGameplayAttributeData& OldPhysicalResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,PhysicalResistance,OldPhysicalResistance);
+}
+void UFrozenAttributeSet::OnRep_ElectricResistance(const FGameplayAttributeData& OldElectricResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,ElectricResistance,OldElectricResistance);
+}
 void UFrozenAttributeSet::OnRep_Mana(const FGameplayAttributeData& OldMana) const
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UFrozenAttributeSet,Mana, OldMana);

@@ -33,8 +33,7 @@ void UAttributeMenuWidgetController::BroadcastInitialValues()
 	
 }
 
-void UAttributeMenuWidgetController::BroadcastAttributeInfo(const FGameplayTag& GameplayTag,
-	const FGameplayAttribute& Attribute)
+void UAttributeMenuWidgetController::BroadcastAttributeInfo(const FGameplayTag& GameplayTag, const FGameplayAttribute& Attribute)
 {
 	
 	FFrozenAttributeInfo FrozenAttributeInfo = AttributeInfo->FindAttributeInfoForTag(GameplayTag);

@@ -31,8 +31,7 @@ UOverlayWidgetController* UFrozenAbilitySystemLibrary::GetOverlayWidgetControlle
 	return nullptr;
 }
 
-UAttributeMenuWidgetController* UFrozenAbilitySystemLibrary::GetAttributeMenuWidgetController(
-	const UObject* WorldContextObject)
+UAttributeMenuWidgetController* UFrozenAbilitySystemLibrary::GetAttributeMenuWidgetController(const UObject* WorldContextObject)
 {
 	if (APlayerController* PC = UGameplayStatics::GetPlayerController(WorldContextObject,0))
 	{
