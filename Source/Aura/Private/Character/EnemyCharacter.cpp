@@ -7,6 +7,9 @@
 #include "AbilitySystem/FrozenAbilitySystemComponent.h"
 #include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "AbilitySystem/FrozenAttributeSet.h"
+#include "AI/EnemyAIController.h"
+#include "BehaviorTree/BehaviorTree.h"
+#include "BehaviorTree/BlackboardComponent.h"
 #include "Components/WidgetComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "UI/Widget/FrozenUserWidget.h"
@@ -23,6 +26,18 @@ AEnemyCharacter::AEnemyCharacter()
 	
 	HealthBar = CreateDefaultSubobject<UWidgetComponent>("HealthBar");
 	HealthBar->SetupAttachment(GetRootComponent());
+	
+	GetCharacterMovement()->bOrientRotationToMovement = true;
+}
+
+void AEnemyCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	
+	if (!HasAuthority())return;
+	AIController = Cast<AEnemyAIController>(NewController);
+	AIController->GetBlackboardComponent()->InitializeBlackboard(*BehaviorTree->BlackboardAsset);
+	AIController->RunBehaviorTree(BehaviorTree);
 }
 
 int32 AEnemyCharacter::GetPlayerLevel()

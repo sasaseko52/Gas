@@ -7,7 +7,7 @@
 #include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "Aura/Aura.h"
 #include "Components/CapsuleComponent.h"
-
+#include "GameFramework/CharacterMovementComponent.h"
 
 
 AMainCharacterBase::AMainCharacterBase()
@@ -23,6 +23,11 @@ AMainCharacterBase::AMainCharacterBase()
 	Weapon->SetupAttachment(GetMesh(),FName("WeaponHandSocket"));
 	Weapon->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	
+	
+	bUseControllerRotationPitch = false;
+	bUseControllerRotationYaw = false;
+	bUseControllerRotationRoll = false;
+	GetCharacterMovement()->RotationRate = FRotator(0.f,400.f,0.f);
 }
 
 UAbilitySystemComponent* AMainCharacterBase::GetAbilitySystemComponent() const

@@ -3,7 +3,6 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "AbilitySystem/Data/CharacterClassInfo.h"
 #include "Character/MainCharacterBase.h"
 #include "Interaction/EnemyInterface.h"
 #include "UI/WidgetController/OverlayWidgetController.h"
@@ -11,7 +10,8 @@
 
 
 class UWidgetComponent;
-
+class UBehaviorTree;
+class AEnemyAIController;
 UCLASS()
 class AURA_API AEnemyCharacter : public AMainCharacterBase, public IEnemyInterface
 {
@@ -20,8 +20,8 @@ class AURA_API AEnemyCharacter : public AMainCharacterBase, public IEnemyInterfa
 public:
 	AEnemyCharacter();
 	
-
-	virtual void HighlightActor() override;
+	virtual void PossessedBy(AController* NewController) override;;
+	virtual void HighlightActor()override;
 	virtual void UnHighlightActor() override;
 	
 	UPROPERTY(BlueprintReadOnly)
@@ -60,6 +60,15 @@ protected:
 	
 	void OnHealthChanged(const FOnAttributeChangeData& Data);
 	void OnMaxHealthChanged(const FOnAttributeChangeData& Data);
+	
+	
+	//AI
+	
+	UPROPERTY(EditAnywhere, Category = "AI")
+	TObjectPtr<UBehaviorTree> BehaviorTree;
+	
+	UPROPERTY()
+	TObjectPtr<AEnemyAIController> AIController;
 	
 private:
 	
