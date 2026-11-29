@@ -38,6 +38,11 @@ void AEnemyCharacter::PossessedBy(AController* NewController)
 	AIController = Cast<AEnemyAIController>(NewController);
 	AIController->GetBlackboardComponent()->InitializeBlackboard(*BehaviorTree->BlackboardAsset);
 	AIController->RunBehaviorTree(BehaviorTree);
+	AIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"),false);
+
+	AIController->GetBlackboardComponent()->SetValueAsBool(FName("RangedAttacker"),CharacterClass != ECharacterClass::Knight);
+	
+	
 }
 
 int32 AEnemyCharacter::GetPlayerLevel()
@@ -131,8 +136,8 @@ void AEnemyCharacter::OnHitReactTagChanged(const FGameplayTag Tag, int32 TagCoun
 	
 	GetCharacterMovement()->MaxWalkSpeed = bHitReact ? 0 : BaseSpeed;
 		
-
+	AIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"),bHitReact);
 		
-		
+	
 		
 }

@@ -24,6 +24,7 @@ void AFrozenEffectActor::BeginPlay()
 
 void AFrozenEffectActor::ApplyEffectToTarget(AActor* Target, TSubclassOf<UGameplayEffect> GameplayEffectClass)
 {
+	if (Target->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemies) return;
 	
 	UAbilitySystemComponent* TargetAbilitySystemComponent = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target);
 	if (TargetAbilitySystemComponent == nullptr) return;
@@ -34,15 +35,20 @@ void AFrozenEffectActor::ApplyEffectToTarget(AActor* Target, TSubclassOf<UGamepl
 	FActiveGameplayEffectHandle ActiveEffectHandle= TargetAbilitySystemComponent->ApplyGameplayEffectSpecToSelf(*EffectSpecHandle.Data.Get());
 	
 	const bool bIsInfinite = EffectSpecHandle.Data.Get()->Def.Get()->DurationPolicy == EGameplayEffectDurationType::Infinite;
+	
 	if (bIsInfinite && InfiniteRemovalApplicationPolicy == EEffectRemovalApplicationPolicy::RemoveOnEndOverlap)
 	{
 		ActiveEffectHandles.Add(ActiveEffectHandle,TargetAbilitySystemComponent);
+	}
+	if (!bIsInfinite)
+	{
+		Destroy();
 	}
 }
 
 void AFrozenEffectActor::OnOverlap(AActor* TargetActor)
 {
-	
+	if (TargetActor->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemies) return;
 	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnOverlap)
 	{
 		ApplyEffectToTarget(TargetActor,InstantGameplayEffectClass);
@@ -59,6 +65,8 @@ void AFrozenEffectActor::OnOverlap(AActor* TargetActor)
 
 void AFrozenEffectActor::OnEndOverlap(AActor* TargetActor)
 {
+	if (TargetActor->ActorHasTag(FName("Enemy")) && !bApplyEffectToEnemies) return;
+	
 	if (InstantEffectApplicationPolicy == EEffectApplicationPolicy::ApplyOnEndOverlap)
 	{
 		ApplyEffectToTarget(TargetActor,InstantGameplayEffectClass);

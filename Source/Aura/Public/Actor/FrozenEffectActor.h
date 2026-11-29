@@ -65,7 +65,10 @@ protected:
 	void ApplyEffectToTarget(AActor* TargetActor,TSubclassOf<UGameplayEffect> GameplayEffectClass);
 	
 	UPROPERTY(BlueprintReadOnly,EditAnywhere,Category= "Effects")
-	bool bDestroyOnEffectRemoval = false;
+	bool bDestroyOnEffectApplication = false;
+	
+	UPROPERTY(BlueprintReadOnly,EditAnywhere,Category= "Effects")
+	bool bApplyEffectToEnemies = false;
 	
 	UFUNCTION(BlueprintCallable) 
 	void OnOverlap(AActor* TargetActor);

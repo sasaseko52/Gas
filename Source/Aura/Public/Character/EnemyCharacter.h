@@ -42,7 +42,7 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, Category= "Combat")
 	bool bHitReact = false;
-	UPROPERTY(BlueprintReadOnly, Category= "Combat")
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Combat")
 	float BaseSpeed = 250.f;
 protected:
 	virtual void BeginPlay() override;
