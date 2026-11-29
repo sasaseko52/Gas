@@ -37,7 +37,7 @@ public:
 	static void InitializeDefaultAttributes(UAbilitySystemComponent* ASC,const UObject* WorldContextObject,ECharacterClass CharacterClass,  float  Level);
 	
 	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Character Class Info")
-	static void GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* ASC);
+	static void GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* ASC, ECharacterClass CharacterClass);
 	
 	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Character Class Info")
 	static UCharacterClassInfo* GetCharacterClassInfo(const UObject* WorldContextObject);

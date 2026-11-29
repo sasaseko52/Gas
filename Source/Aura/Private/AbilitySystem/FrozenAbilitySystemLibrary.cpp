@@ -6,6 +6,7 @@
 #include "FrozenAbilityTypes.h"
 #include "AbilitySystem/FrozenAttributeSet.h"
 #include "Game/FrozenGameMode.h"
+#include "Interaction/CombatInterface.h"
 #include "Kismet/GameplayStatics.h"
 #include "Player/FrozenPlayerState.h"
 #include "UI/HUD/FrozenHUD.h"
@@ -99,16 +100,24 @@ void UFrozenAbilitySystemLibrary::InitializeDefaultAttributes(UAbilitySystemComp
 	
 }
 
-void UFrozenAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* ASC)
+void UFrozenAbilitySystemLibrary::GiveStartupAbilities(const UObject* WorldContextObject, UAbilitySystemComponent* ASC,ECharacterClass CharacterClass)
 {
-		
-	for (TSubclassOf<UGameplayAbility> Ability : GetCharacterClassInfo(WorldContextObject)->CommonGameplayAbilities)
+	UCharacterClassInfo* CharacterClassInfo = GetCharacterClassInfo(WorldContextObject);
+	if (!CharacterClassInfo) return;
+	for (TSubclassOf<UGameplayAbility> Ability :CharacterClassInfo->CommonGameplayAbilities)
 	{
 		
 		FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(Ability);
 		ASC->GiveAbility(AbilitySpec);
 	}
 	
+	const FCharacterClassDefaultInfo& DefaultInfo = CharacterClassInfo->GetClassDefaultInfo(CharacterClass);
+	for (TSubclassOf<UGameplayAbility> Ability : DefaultInfo.StartUpAbilities)
+	{
+		ICombatInterface* CombatInterface = Cast<ICombatInterface>(ASC->GetAvatarActor());
+		FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(Ability,CombatInterface->GetPlayerLevel());
+		ASC->GiveAbility(AbilitySpec);
+	}
 	
 }
 

@@ -120,7 +120,7 @@ void AMainCharacterBase::AddCharacterAbilities()
 	if (!HasAuthority())return;
 	
 	FrozenASC->AddCharacterAbilities(StartupAbilities);
-	
+	UFrozenAbilitySystemLibrary::GiveStartupAbilities(this,AbilitySystemComponent,CharacterClass);
 }
 
 void AMainCharacterBase::Dissolve()

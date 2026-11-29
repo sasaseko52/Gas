@@ -67,7 +67,7 @@ void AEnemyCharacter::BeginPlay()
 	InitializeDefaultAttributes();
 	if (HasAuthority())
 	{
-		UFrozenAbilitySystemLibrary::GiveStartupAbilities(this,AbilitySystemComponent);
+		UFrozenAbilitySystemLibrary::GiveStartupAbilities(this,AbilitySystemComponent,CharacterClass);
 	}
 	
 	
@@ -127,6 +127,16 @@ void AEnemyCharacter::UnHighlightActor()
 {
 	GetMesh()->SetRenderCustomDepth(false);
 	Weapon->SetRenderCustomDepth(false);
+}
+
+void AEnemyCharacter::SetCombatTarget_Implementation(AActor* Target)
+{
+	CombatTarget = Target;
+}
+
+AActor* AEnemyCharacter::GetCombatTarget_Implementation()
+{
+	return CombatTarget;
 }
 
 void AEnemyCharacter::OnHitReactTagChanged(const FGameplayTag Tag, int32 TagCount)

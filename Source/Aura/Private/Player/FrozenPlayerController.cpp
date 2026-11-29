@@ -139,8 +139,12 @@ void AFrozenPlayerController::AbilityInputTagReleased(FGameplayTag InputTag)
 					Spline->AddSplinePoint(Point,ESplineCoordinateSpace::World);
 					
 				}
-				CachedDestination = NavigationPath->PathPoints[NavigationPath->PathPoints.Num()-1];
-				bAutoRunning = true;
+				if (NavigationPath->PathPoints.Num() > 0)
+				{
+					CachedDestination = NavigationPath->PathPoints[NavigationPath->PathPoints.Num()-1];
+					bAutoRunning = true;
+				}
+				
 			}
 			
 		}

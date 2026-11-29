@@ -57,7 +57,7 @@ GameplayTagsInstance.Attributes_Secondary_ManaRegeneration = UGameplayTagsManage
 	GameplayTagsInstance.Attributes_Resistance_Holy = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Resistance.Holy"),FString("Resistance Holy"));
 	GameplayTagsInstance.Attributes_Resistance_Physical = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Resistance.Physical"),FString("Resistance Physical"));
 	GameplayTagsInstance.Attributes_Resistance_Electric= UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Resistance.Electric"),FString("Resistance Electric"));
-	//Damage To Resistance
+	//Damage To Resistance MAP
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Fire, GameplayTagsInstance.Attributes_Resistance_Fire);
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Ice,GameplayTagsInstance.Attributes_Resistance_Ice);
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Death, GameplayTagsInstance.Attributes_Resistance_Death);
@@ -66,8 +66,8 @@ GameplayTagsInstance.Attributes_Secondary_ManaRegeneration = UGameplayTagsManage
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Holy,GameplayTagsInstance.Attributes_Resistance_Holy);
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Physical, GameplayTagsInstance.Attributes_Resistance_Physical);
 	GameplayTagsInstance.DamageToResistance.Add(GameplayTagsInstance.Damage_Electric, GameplayTagsInstance.Attributes_Resistance_Electric);
-	
-	
+	//Abilities Tags
+	GameplayTagsInstance.Abilities_Attack= UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Abilities.Attack"),FString("Attack Abilities"));
 	
 	//Effects
 	GameplayTagsInstance.Effects_HitReact = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Effects.HitReact"),FString("HitReact"));

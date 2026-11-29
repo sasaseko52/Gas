@@ -19,7 +19,7 @@ void UFrozenAbilitySystemComponent::AddCharacterAbilities(const TArray<TSubclass
 {
 	for (TSubclassOf<UGameplayAbility> Ability : Abilities)
 	{
-		FGameplayAbilitySpec AbilitySpec =	FGameplayAbilitySpec(Ability,1);
+		FGameplayAbilitySpec AbilitySpec =	FGameplayAbilitySpec(Ability);
 		if (const UBaseGameplayAbility* BaseAbility = Cast<UBaseGameplayAbility>(AbilitySpec.Ability))
 		{
 			AbilitySpec.DynamicAbilityTags.AddTag(BaseAbility->StartupInputTag);

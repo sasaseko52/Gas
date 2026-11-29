@@ -20,10 +20,12 @@ class AURA_API AEnemyCharacter : public AMainCharacterBase, public IEnemyInterfa
 public:
 	AEnemyCharacter();
 	
-	virtual void PossessedBy(AController* NewController) override;;
+	virtual void PossessedBy(AController* NewController) override;
+	//Enemy Interface
 	virtual void HighlightActor()override;
 	virtual void UnHighlightActor() override;
-	
+	virtual void SetCombatTarget_Implementation(AActor* Target) override;
+	virtual AActor* GetCombatTarget_Implementation() override;
 	UPROPERTY(BlueprintReadOnly)
 	bool bHighlighted;
 	
@@ -42,8 +44,12 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, Category= "Combat")
 	bool bHitReact = false;
+	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Combat")
 	float BaseSpeed = 250.f;
+	
+	UPROPERTY(BlueprintReadWrite, Category = "Combat")
+	TObjectPtr<AActor> CombatTarget;
 protected:
 	virtual void BeginPlay() override;
 	virtual void InitAbilityActorInfo() override;

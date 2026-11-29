@@ -79,7 +79,9 @@ public:
 	
 		//All Types
 	TMap<FGameplayTag,FGameplayTag> DamageToResistance;
-		
+		//Abilities Tags
+	FGameplayTag Abilities_Attack;
+	
 	//Effects
 	FGameplayTag Effects_HitReact;
 		
