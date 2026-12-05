@@ -3,6 +3,7 @@
 
 #include "Character/MainCharacterBase.h"
 #include "AbilitySystemComponent.h"
+#include "FrozenGameplayTags.h"
 #include "AbilitySystem/FrozenAbilitySystemComponent.h"
 #include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "Aura/Aura.h"
@@ -56,6 +57,21 @@ void AMainCharacterBase::Die()
 	
 }
 
+bool AMainCharacterBase::IsDead_Implementation() const
+{
+	return bDead;
+}
+
+AActor* AMainCharacterBase::GetAvatarActor_Implementation() 
+{
+	return this;
+}
+
+TArray<FTaggedMontage> AMainCharacterBase::GetTaggedMontages_Implementation()
+{
+	return AttackMontages;
+}
+
 void AMainCharacterBase::MulticastHandleDeath_Implementation()
 {
 	if (Weapon)
@@ -73,6 +89,7 @@ void AMainCharacterBase::MulticastHandleDeath_Implementation()
 	
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Dissolve();
+	bDead = true;
 }
 
 
@@ -87,11 +104,22 @@ void AMainCharacterBase::InitAbilityActorInfo()
 {
 }
 
-FVector AMainCharacterBase::GetCombatSocketLocation()
+FVector AMainCharacterBase::GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag)
 {
-	if (!Weapon) return FVector();
-	return Weapon->GetSocketLocation(WeaponTipSocketName);
-	
+	const FFrozenGameplayTags& GameplayTags = FFrozenGameplayTags::Get();
+	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_Weapon) && IsValid(Weapon))
+	{
+		return Weapon->GetSocketLocation(WeaponTipSocketName);
+	}
+	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_RightHand))
+	{
+		return GetMesh()->GetSocketLocation(RightHandSocketName);
+	}
+	if (MontageTag.MatchesTagExact(GameplayTags.Montage_Attack_LeftHand))
+	{
+		return GetMesh()->GetSocketLocation(LLeftHandSocketName);
+	}
+	return FVector();
 }
 
 void AMainCharacterBase::ApplyEffectToSelf(TSubclassOf<UGameplayEffect> GameplayEffectClass, float Level)

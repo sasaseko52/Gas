@@ -164,3 +164,26 @@ void UFrozenAbilitySystemLibrary::SetIsCriticalHit(FGameplayEffectContextHandle&
 		FrozenContext->SetIsCriticalHit(bInIsCriticalHit);
 	}
 }
+
+void UFrozenAbilitySystemLibrary::GetLivePlayersWithRadius(const UObject* WorldContextObject, TArray<AActor*>& OverlappingActors, const TArray<AActor*>& IgnoredActors, float Radius, const FVector& SphereOrigin)
+{
+	FCollisionQueryParams SphereParams;
+	SphereParams.AddIgnoredActors(IgnoredActors);
+	
+	TArray<FOverlapResult> OverlapResults;
+	if (const UWorld* World = GEngine->GetWorldFromContextObject(WorldContextObject,EGetWorldErrorMode::LogAndReturnNull))
+	{
+		World->OverlapMultiByObjectType(OverlapResults,SphereOrigin,FQuat::Identity, 
+			FCollisionObjectQueryParams(FCollisionObjectQueryParams::InitType::AllDynamicObjects),FCollisionShape::MakeSphere(Radius),SphereParams);
+		for (FOverlapResult& Overlap : OverlapResults)
+		{
+			if ( Overlap.GetActor()->Implements<UCombatInterface>() && !ICombatInterface::Execute_IsDead(Overlap.GetActor()))
+			{
+				OverlappingActors.AddUnique(Overlap.GetActor());
+			}
+		}
+	}
+	
+	
+	
+}

@@ -169,6 +169,11 @@ void UFrozenAttributeSet::ShowFloatingText(const FEffectProperties& EffectProps,
 		if (AFrozenPlayerController* FrozenPlayerController=	Cast<AFrozenPlayerController>(EffectProps.SourceCharacter->Controller))
 		{
 			FrozenPlayerController->ShowDamageText(CachedIncomingDamage, EffectProps.TargetCharacter,bBlockedHit,bCriticalHit);
+			return;
+		}
+		if (AFrozenPlayerController* FrozenPlayerController=	Cast<AFrozenPlayerController>(EffectProps.TargetCharacter->Controller))
+		{
+			FrozenPlayerController->ShowDamageText(CachedIncomingDamage, EffectProps.TargetCharacter,bBlockedHit,bCriticalHit);
 			
 		}
 	}

@@ -25,48 +25,38 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 	
 	if (!GetAvatarActorFromActorInfo()->HasAuthority()) return;
 	
-	ICombatInterface* CombatInterface = Cast<ICombatInterface>(GetAvatarActorFromActorInfo());
+	FVector SocketLocation = ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo(),FFrozenGameplayTags::Get().Montage_Attack_Weapon);
+	FTransform SpawnTransform;
+	SpawnTransform.SetLocation(SocketLocation);
+	FRotator Rotation = (Location - SocketLocation).Rotation();
 	
-	if (CombatInterface)
+	SpawnTransform.SetRotation(Rotation.Quaternion());
+		
+	AFrozenProjectile* Projectile = GetWorld()->SpawnActorDeferred<AFrozenProjectile>(ProjectileClass,SpawnTransform,GetOwningActorFromActorInfo(),
+			GetOwningActorFromActorInfo()->GetInstigator(),ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+		
+		
+	UAbilitySystemComponent* SourceASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetAvatarActorFromActorInfo());
+		
+	//*** { . . . CONTEXT HANDLE . . . }  ***
+	FGameplayEffectContextHandle ContextHandle = SourceASC->MakeEffectContext();
+	ContextHandle.SetAbility(this);
+	ContextHandle.AddSourceObject(Projectile);
+	FHitResult HitResult;
+	HitResult.Location = Location;
+	ContextHandle.AddHitResult(HitResult);
+		
+	FGameplayEffectSpecHandle DamageSpecHandle = SourceASC->MakeOutgoingSpec(DamageEffectClass,GetAbilityLevel(),ContextHandle);
+	
+		
+	for (auto& Pair : DamageTypes)
 	{
-		FVector SocketLocation = CombatInterface->GetCombatSocketLocation();
-		FTransform SpawnTransform;
-		SpawnTransform.SetLocation(SocketLocation);
-		FRotator Rotation = (Location - SocketLocation).Rotation();
-		UE_LOG(LogTemp, Warning,TEXT("SERVER Spawn Socket: %s | Target: %s"),*SocketLocation.ToString(),*Location.ToString());
-		SpawnTransform.SetRotation(Rotation.Quaternion());
-		
-		AFrozenProjectile* Projectile = GetWorld()->SpawnActorDeferred<AFrozenProjectile>(ProjectileClass,SpawnTransform,GetOwningActorFromActorInfo(),
-				GetOwningActorFromActorInfo()->GetInstigator(),ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
-		
-		
-		UAbilitySystemComponent* SourceASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(GetAvatarActorFromActorInfo());
-		
-		//*** { . . . CONTEXT HANDLE . . . }  ***
-		FGameplayEffectContextHandle ContextHandle = SourceASC->MakeEffectContext();
-		ContextHandle.SetAbility(this);
-		ContextHandle.AddSourceObject(Projectile);
-		FHitResult HitResult;
-		HitResult.Location = Location;
-		ContextHandle.AddHitResult(HitResult);
-		
-		FGameplayEffectSpecHandle DamageSpecHandle = SourceASC->MakeOutgoingSpec(DamageEffect,GetAbilityLevel(),ContextHandle);
-		
-		
-		FFrozenGameplayTags  GameplayTags = FFrozenGameplayTags::Get();
-		
-		for (auto& Pair : DamageTypes)
-		{
-			float ScaledDamage = Pair.Value.GetValueAtLevel(GetAbilityLevel());
-			UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(DamageSpecHandle,Pair.Key,ScaledDamage);
-		}
-		
-		Projectile->DamageEffectSpecHandle = DamageSpecHandle;
-		
-		Projectile->FinishSpawning(SpawnTransform);
+		float ScaledDamage = Pair.Value.GetValueAtLevel(GetAbilityLevel());
+		UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(DamageSpecHandle,Pair.Key,ScaledDamage);
 	}
-	
-	
-	
+		
+	Projectile->DamageEffectSpecHandle = DamageSpecHandle;
+		
+	Projectile->FinishSpawning(SpawnTransform);
 	
 }

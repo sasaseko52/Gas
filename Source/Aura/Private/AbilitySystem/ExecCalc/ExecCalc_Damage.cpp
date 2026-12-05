@@ -199,7 +199,7 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	
 	float EffectiveCriticalHitResistance = SourceCriticalHitChance - (.1 * TargetCriticalHitResistance);
 	
-	bool bCriticalHit = FMath::RandRange(1,10) < EffectiveCriticalHitResistance;
+	bool bCriticalHit = FMath::RandRange(1,100) < EffectiveCriticalHitResistance;
 	
 	UFrozenAbilitySystemLibrary::SetIsCriticalHit(EffectContextHandle,bCriticalHit);
 	if (bCriticalHit)

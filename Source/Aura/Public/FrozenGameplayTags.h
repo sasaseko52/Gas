@@ -81,10 +81,13 @@ public:
 	TMap<FGameplayTag,FGameplayTag> DamageToResistance;
 		//Abilities Tags
 	FGameplayTag Abilities_Attack;
-	
+		// Attack Montages
+	FGameplayTag Montage_Attack_Weapon;
+	FGameplayTag Montage_Attack_RightHand;
+	FGameplayTag Montage_Attack_LeftHand;
 	//Effects
 	FGameplayTag Effects_HitReact;
-		
+	
 	//Quests
 	FGameplayTag QuestCollection_Goblin;
 	FGameplayTag QuestCollection_Skeleton;

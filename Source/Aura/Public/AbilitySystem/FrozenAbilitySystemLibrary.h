@@ -53,4 +53,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
 	static void SetIsCriticalHit(UPARAM(ref) FGameplayEffectContextHandle& Handle, bool bInIsCriticalHit);
+	
+	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static void GetLivePlayersWithRadius(const UObject* WorldContextObject, TArray<AActor*>& OverlappingActors,const TArray<AActor*>& IgnoredActors, float Radius, const FVector& SphereOrigin);
 };

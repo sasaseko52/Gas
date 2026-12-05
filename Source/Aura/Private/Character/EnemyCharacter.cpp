@@ -145,8 +145,12 @@ void AEnemyCharacter::OnHitReactTagChanged(const FGameplayTag Tag, int32 TagCoun
 	
 	
 	GetCharacterMovement()->MaxWalkSpeed = bHitReact ? 0 : BaseSpeed;
-		
-	AIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"),bHitReact);
+	//Check AI Controller & BB Because they are only on Server
+	if (AIController && AIController->GetBlackboardComponent() )
+	{
+		AIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"),bHitReact);
+	}
+
 		
 	
 		
