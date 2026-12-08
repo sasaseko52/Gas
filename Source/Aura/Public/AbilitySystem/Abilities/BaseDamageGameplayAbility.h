@@ -6,6 +6,7 @@
 #include "AbilitySystem/Abilities/BaseGameplayAbility.h"
 #include "BaseDamageGameplayAbility.generated.h"
 
+struct FTaggedMontage;
 /**
  * 
  */
@@ -30,4 +31,7 @@ protected:
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Damage")
 	TMap<FGameplayTag,FScalableFloat> DamageTypes;
+	
+	UFUNCTION(Blueprintpure,Category= "Damage")
+	FTaggedMontage GetRandomTaggedMontages(const TArray<FTaggedMontage>& TaggedMontages);
 };

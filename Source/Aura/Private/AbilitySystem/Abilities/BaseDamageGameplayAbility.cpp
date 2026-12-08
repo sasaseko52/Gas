@@ -5,6 +5,7 @@
 
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystemComponent.h"
+#include "Interaction/CombatInterface.h"
 
 void UBaseDamageGameplayAbility::CauseDamage(AActor* TargetActor)
 {
@@ -17,4 +18,15 @@ void UBaseDamageGameplayAbility::CauseDamage(AActor* TargetActor)
 	}
 	GetAbilitySystemComponentFromActorInfo()->ApplyGameplayEffectSpecToTarget(*DamageEffectSpecHandle.Data,
 		UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(TargetActor));
+}
+
+FTaggedMontage UBaseDamageGameplayAbility::GetRandomTaggedMontages(const TArray<FTaggedMontage>& TaggedMontages)
+{
+	if (TaggedMontages.Num() > 0)
+	{
+		int32 RandomIndex = FMath::RandRange(0, TaggedMontages.Num()-1);
+		return TaggedMontages[RandomIndex];
+	}
+	return FTaggedMontage();
+	
 }

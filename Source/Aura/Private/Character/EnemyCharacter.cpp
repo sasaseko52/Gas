@@ -28,6 +28,7 @@ AEnemyCharacter::AEnemyCharacter()
 	HealthBar->SetupAttachment(GetRootComponent());
 	
 	GetCharacterMovement()->bOrientRotationToMovement = true;
+	GetCharacterMovement()->MaxWalkSpeed = BaseSpeed;
 }
 
 void AEnemyCharacter::PossessedBy(AController* NewController)

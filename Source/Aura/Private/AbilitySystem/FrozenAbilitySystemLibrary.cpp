@@ -184,6 +184,13 @@ void UFrozenAbilitySystemLibrary::GetLivePlayersWithRadius(const UObject* WorldC
 		}
 	}
 	
+}
+
+bool UFrozenAbilitySystemLibrary::IsNotFriend(AActor* FirstActor, AActor* SecondActor)
+{	
+	const bool BothArePlayers =	FirstActor->ActorHasTag(FName("Player")) && SecondActor->ActorHasTag(FName("Player"));
+	const bool BothAreEnemies = FirstActor->ActorHasTag(FName("Enemy")) && SecondActor->ActorHasTag(FName("Enemy"));;
+	const bool BothAreFriends = BothArePlayers || BothAreEnemies;
 	
-	
+	return !BothAreFriends;
 }

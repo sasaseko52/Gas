@@ -56,4 +56,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
 	static void GetLivePlayersWithRadius(const UObject* WorldContextObject, TArray<AActor*>& OverlappingActors,const TArray<AActor*>& IgnoredActors, float Radius, const FVector& SphereOrigin);
+	
+	UFUNCTION(BlueprintPure, Category = "FrozenAbilitySystemLibrary|Gameplay Context")
+	static bool IsNotFriend(AActor* FirstActor, AActor* SecondActor);
 };
