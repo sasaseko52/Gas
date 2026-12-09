@@ -9,6 +9,7 @@
 #include "Components/SphereComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "NiagaraFunctionLibrary.h"
+#include "AbilitySystem/FrozenAbilitySystemLibrary.h"
 #include "Aura/Aura.h"
 #include "Components/AudioComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -66,8 +67,8 @@ void AFrozenProjectile::OnHit()
 void AFrozenProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
                                         UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-//	if ( OtherActor == DamageEffectSpecHandle.Data->GetEffectContext().GetEffectCauser()) return;
-	
+	if ( OtherActor == DamageEffectSpecHandle.Data->GetEffectContext().GetEffectCauser()) return;
+	if (!UFrozenAbilitySystemLibrary::IsNotFriend( DamageEffectSpecHandle.Data->GetEffectContext().GetEffectCauser(),OtherActor)) return;
 	if (!bHit)
 	{
 		OnHit();
