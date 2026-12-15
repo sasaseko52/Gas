@@ -81,10 +81,14 @@ public:
 	TMap<FGameplayTag,FGameplayTag> DamageToResistance;
 		//Abilities Tags
 	FGameplayTag Abilities_Attack;
-		// Attack Montages
-	FGameplayTag Montage_Attack_Weapon;
-	FGameplayTag Montage_Attack_RightHand;
-	FGameplayTag Montage_Attack_LeftHand;
+		// Attack Sockets
+	FGameplayTag Socket_Weapon;
+	FGameplayTag Socket_RightHand;
+	FGameplayTag Socket_LeftHand;
+		//Montage Tags
+	FGameplayTag Montage_Attack1;
+	FGameplayTag Montage_Attack2;
+	FGameplayTag Montage_Attack3;
 	//Effects
 	FGameplayTag Effects_HitReact;
 	

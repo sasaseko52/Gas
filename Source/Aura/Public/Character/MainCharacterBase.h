@@ -9,6 +9,8 @@
 #include "Interaction/CombatInterface.h"
 #include "MainCharacterBase.generated.h"
 
+
+class UNiagaraSystem;
 class UGameplayAbility;
 class UAbilitySystemComponent;
 class UAttributeSet;
@@ -33,6 +35,8 @@ public:
 	virtual bool IsDead_Implementation() const override;
 	virtual AActor* GetAvatarActor_Implementation() override;
 	virtual TArray<FTaggedMontage> GetTaggedMontages_Implementation() override;
+	virtual UNiagaraSystem* GetBloodEffect_Implementation() override;
+	virtual FTaggedMontage GetTaggedMontageByTag_Implementation(const FGameplayTag& MontageTag) override;
 	//virtual int32 GetPlayerLevel()  override;
 	
 	UFUNCTION(NetMulticast,Reliable)
@@ -40,6 +44,8 @@ public:
 	
 	UPROPERTY(EditAnywhere, Category = "Combat")
 	TArray<FTaggedMontage> AttackMontages;
+	
+	
 protected:
 	
 	virtual void BeginPlay() override;
@@ -99,6 +105,9 @@ protected:
 	void StartDissolveTimeline(UMaterialInstanceDynamic* DynamicMaterial);
 	
 	bool bDead = false;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combat")
+	UNiagaraSystem* BloodEffect;
 private:
 	UPROPERTY(EditAnywhere, Category = "Abilities")
 	TArray<TSubclassOf<UGameplayAbility>> StartupAbilities;

@@ -71,10 +71,14 @@ GameplayTagsInstance.Attributes_Secondary_ManaRegeneration = UGameplayTagsManage
 	
 	//Effects
 	GameplayTagsInstance.Effects_HitReact = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Effects.HitReact"),FString("HitReact"));
-	// Montages
-	GameplayTagsInstance.Montage_Attack_Weapon = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.Weapon"),FString("Weapon Montage"));
-	GameplayTagsInstance.Montage_Attack_RightHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.RightHand"),FString("RightHand Montage"));
-	GameplayTagsInstance.Montage_Attack_LeftHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.LeftHand"),FString("LeftHand Montage"));
+	// Sockets
+	GameplayTagsInstance.Socket_Weapon = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.Weapon"),FString("Weapon "));
+	GameplayTagsInstance.Socket_RightHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.RightHand"),FString("RightHand "));
+	GameplayTagsInstance.Socket_LeftHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.LeftHand"),FString("LeftHand "));
+	//Montages
+	GameplayTagsInstance.Montage_Attack1 = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.1"),FString("Montage attack 1"));
+	GameplayTagsInstance.Montage_Attack2 = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.2"),FString("Montage attack 2"));
+	GameplayTagsInstance.Montage_Attack3 = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.3"),FString("Montage attack 3"));
 	//Quest Collection Tags 
 GameplayTagsInstance.QuestCollection_Goblin = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("QuestCollection.Goblin"),FString("Goblin Quest Collection"));
 GameplayTagsInstance.QuestCollection_Skeleton = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("QuestCollection.Skeleton"),FString("Skeleton Quest Collection"));

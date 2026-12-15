@@ -25,7 +25,7 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 	
 	if (!GetAvatarActorFromActorInfo()->HasAuthority()) return;
 	
-	FVector SocketLocation = ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo(),FFrozenGameplayTags::Get().Montage_Attack_Weapon);
+	FVector SocketLocation = ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo(),FFrozenGameplayTags::Get().Socket_Weapon);
 	FTransform SpawnTransform;
 	SpawnTransform.SetLocation(SocketLocation);
 	FRotator Rotation = (Location - SocketLocation).Rotation();
