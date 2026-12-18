@@ -61,6 +61,7 @@ void AFrozenProjectile::OnHit()
 		LoopingCompnent->Stop();
 		LoopingCompnent->DestroyComponent();
 	}
+	bHit= true;
 }
 
 void AFrozenProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
@@ -71,7 +72,7 @@ void AFrozenProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComponent
 	if (!bHit)
 	{
 		OnHit();
-	
+		
 	}
 	
 	

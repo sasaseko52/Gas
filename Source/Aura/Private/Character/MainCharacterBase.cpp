@@ -9,6 +9,7 @@
 #include "Aura/Aura.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
 
 
 AMainCharacterBase::AMainCharacterBase()
@@ -91,6 +92,7 @@ FTaggedMontage AMainCharacterBase::GetTaggedMontageByTag_Implementation(const FG
 
 void AMainCharacterBase::MulticastHandleDeath_Implementation()
 {
+	UGameplayStatics::PlaySoundAtLocation(this, DeathSound, GetActorLocation());
 	if (Weapon)
 	{
 		Weapon->SetSimulatePhysics(true);
@@ -106,6 +108,7 @@ void AMainCharacterBase::MulticastHandleDeath_Implementation()
 	
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Dissolve();
+	
 	bDead = true;
 }
 
