@@ -62,7 +62,10 @@ protected:
 	FName RightHandSocketName;
 	
 	UPROPERTY(EditAnywhere, Category = "Combat")
-	FName LLeftHandSocketName;
+	FName LeftHandSocketName;
+	
+	UPROPERTY(EditAnywhere, Category = "Combat")
+	FName TailSocketName;
 	
 	virtual FVector GetCombatSocketLocation_Implementation(const FGameplayTag& MontageTag) override;
 	

@@ -8,7 +8,7 @@
 
 class UGameplayEffect;
 class AFrozenProjectile;
-
+struct FGameplayTag;
 UCLASS()
 class AURA_API UProjectileSpellGameplayAbility : public UBaseDamageGameplayAbility
 {
@@ -23,7 +23,7 @@ protected:
 	TSubclassOf<AFrozenProjectile> ProjectileClass;
 	
 	UFUNCTION(BlueprintCallable, Category= "Projectile")
-	void SpawnProjectile(const FVector& Location);
+	void SpawnProjectile(const FVector& TargetLocation, const FGameplayTag& SocketTag);
 	
 	
 	

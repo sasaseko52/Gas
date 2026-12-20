@@ -75,6 +75,7 @@ GameplayTagsInstance.Attributes_Secondary_ManaRegeneration = UGameplayTagsManage
 	GameplayTagsInstance.Socket_Weapon = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.Weapon"),FString("Weapon "));
 	GameplayTagsInstance.Socket_RightHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.RightHand"),FString("RightHand "));
 	GameplayTagsInstance.Socket_LeftHand = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.LeftHand"),FString("LeftHand "));
+	GameplayTagsInstance.Socket_Tail = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Socket.Tail"),FString("Tail "));
 	//Montages
 	GameplayTagsInstance.Montage_Attack1 = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.1"),FString("Montage attack 1"));
 	GameplayTagsInstance.Montage_Attack2 = UGameplayTagsManager::Get().AddNativeGameplayTag(FName("Montage.Attack.2"),FString("Montage attack 2"));

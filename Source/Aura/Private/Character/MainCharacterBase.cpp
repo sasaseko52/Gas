@@ -137,7 +137,11 @@ FVector AMainCharacterBase::GetCombatSocketLocation_Implementation(const FGamepl
 	}
 	if (MontageTag.MatchesTagExact(GameplayTags.Socket_LeftHand))
 	{
-		return GetMesh()->GetSocketLocation(LLeftHandSocketName);
+		return GetMesh()->GetSocketLocation(LeftHandSocketName);
+	}
+	if (MontageTag.MatchesTagExact(GameplayTags.Socket_Tail))
+	{
+		return GetMesh()->GetSocketLocation(TailSocketName);
 	}
 	return FVector();
 }

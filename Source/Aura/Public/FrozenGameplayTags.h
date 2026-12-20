@@ -85,6 +85,7 @@ public:
 	FGameplayTag Socket_Weapon;
 	FGameplayTag Socket_RightHand;
 	FGameplayTag Socket_LeftHand;
+	FGameplayTag Socket_Tail;
 		//Montage Tags
 	FGameplayTag Montage_Attack1;
 	FGameplayTag Montage_Attack2;

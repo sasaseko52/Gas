@@ -19,16 +19,16 @@ void UProjectileSpellGameplayAbility::ActivateAbility(const FGameplayAbilitySpec
 	
 }
 
-void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
+void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& TargetLocation, const FGameplayTag& SocketTag)
 {
 	
 	
 	if (!GetAvatarActorFromActorInfo()->HasAuthority()) return;
 	
-	FVector SocketLocation = ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo(),FFrozenGameplayTags::Get().Socket_Weapon);
+	FVector SocketLocation = ICombatInterface::Execute_GetCombatSocketLocation(GetAvatarActorFromActorInfo(),SocketTag);
 	FTransform SpawnTransform;
 	SpawnTransform.SetLocation(SocketLocation);
-	FRotator Rotation = (Location - SocketLocation).Rotation();
+	FRotator Rotation = (TargetLocation - SocketLocation).Rotation();
 	
 	SpawnTransform.SetRotation(Rotation.Quaternion());
 		
@@ -43,7 +43,7 @@ void UProjectileSpellGameplayAbility::SpawnProjectile(const FVector& Location)
 	ContextHandle.SetAbility(this);
 	ContextHandle.AddSourceObject(Projectile);
 	FHitResult HitResult;
-	HitResult.Location = Location;
+	HitResult.Location = TargetLocation;
 	ContextHandle.AddHitResult(HitResult);
 		
 	FGameplayEffectSpecHandle DamageSpecHandle = SourceASC->MakeOutgoingSpec(DamageEffectClass,GetAbilityLevel(),ContextHandle);
